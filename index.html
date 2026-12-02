@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C4 Model Builder — Roteiro Prático (UEPB)</title>
+  <link rel="icon" type="image/png" href="assets/img/logo_uepb.png">
+  <link rel="stylesheet" href="assets/css/slides.css?v=20261201-7">
+</head>
+<body>
+  <header class="deck-topbar">
+    <div class="deck-brand">
+      <img src="assets/img/logo_uepb.png" alt="UEPB">
+      <span>C4 Model Builder</span>
+    </div>
+    <div class="deck-controls">
+      <button type="button" class="deck-btn" id="btn-prev-slide" title="Anterior">← Anterior</button>
+      <span class="deck-counter" id="deck-counter">1 / 24</span>
+      <button type="button" class="deck-btn" id="btn-next-slide" title="Próximo">Próximo →</button>
+      <button type="button" class="deck-btn" id="btn-toggle-index">Índice</button>
+      <button type="button" class="deck-btn" id="btn-fullscreen" title="Tela cheia (F)">Tela cheia</button>
+      <a href="slides-c4-model-builder.pdf" download="Slides-C4-Model-Builder-UEPB.pdf" class="deck-btn is-primary">Baixar PDF</a>
+    </div>
+  </header>
+
+  <div class="deck-progress-track">
+    <div class="deck-progress-fill" id="deck-progress-fill"></div>
+  </div>
+
+  <aside class="index-drawer is-hidden" id="index-drawer" aria-label="Índice de slides">
+    <div class="index-drawer-title">Slides</div>
+    <div id="index-list"></div>
+  </aside>
+
+  <main class="deck-stage">
+    <div class="slide-viewport" id="slide-viewport">
+
+      <!-- SLIDE 1: CAPA -->
+      <section class="slide slide-cover is-active">
+        <div class="cover-header">
+          <img src="assets/img/logo_uepb.png" alt="UEPB" class="cover-logo">
+          <div>
+            <div class="cover-inst">Universidade Estadual da Paraíba — UEPB</div>
+            <div class="cover-subinst">Engenharia de Software</div>
+          </div>
+        </div>
+
+        <div class="cover-rule"></div>
+        <h1 class="cover-title">Modelagem com C4 Model Builder</h1>
+        <p class="cover-lead">
+          Guia objetivo de preenchimento da plataforma, da identificação à exportação em PDF.
+        </p>
+
+        <div class="cover-meta-line">
+          Projeto guia: <strong>Cantina Ágil</strong> · Níveis na plataforma: Contexto, Contêineres e Componentes
+        </div>
+
+        <div class="slide-footer">
+          <span>C4 Model Builder — UEPB</span>
+          <span>1 / 24</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: O QUE É C4 MODEL E POR QUE FOI CRIADO -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="slide-kicker">Fundamento</div>
+          <h2 class="slide-title">O que é C4 Model e por que foi criado</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="col-2">
+            <div class="stack">
+              <div class="section-label">O que é</div>
+              <ul class="plain-list">
+                <li>Modelo visual criado por <strong>Simon Brown</strong> para documentar arquitetura de software.</li>
+                <li>Sigla dos 4 níveis: <strong>Context</strong>, <strong>Containers</strong>, <strong>Components</strong> e <strong>Code</strong>.</li>
+                <li>Usa abstrações simples (pessoas, sistemas, contêineres e componentes).</li>
+              </ul>
+            </div>
+
+            <div class="stack">
+              <div class="section-label">Por que foi criado</div>
+              <ul class="plain-list">
+                <li>Diagramas informais misturavam usuários, servidores e código na mesma figura.</li>
+                <li>A UML tradicional era complexa demais para discussões rápidas entre equipes.</li>
+                <li>Padroniza caixas, tecnologias e setas para públicos técnicos e não técnicos.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>O que é C4 Model e por que foi criado</span>
+          <span>2 / 24</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: QUANDO ENTRA NA ENGENHARIA DE SISTEMAS -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="slide-kicker">Engenharia de Software e Sistemas</div>
+          <h2 class="slide-title">Em que momento entra no projeto</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="tabs-preview">
+            <span>1. Requisitos</span>
+            <span class="is-cur">2. Arquitetura (C4 Model)</span>
+            <span>3. Implementação</span>
+            <span>4. Testes</span>
+            <span>5. Entrega</span>
+          </div>
+
+          <ul class="plain-list">
+            <li><strong>Logo após os requisitos:</strong> quando a equipe já sabe <em>o que</em> o sistema faz e define <em>como</em> será estruturado.</li>
+            <li><strong>Antes e durante a codificação:</strong> alinha front-end, back-end, banco e integrações antes de dividir tarefas.</li>
+            <li><strong>Na evolução e manutenção:</strong> funciona como mapa vivo para novos integrantes entenderem o sistema.</li>
+          </ul>
+
+          <p class="note-rule">
+            Com essa base definida, passamos aos <strong>formulários da plataforma</strong> para documentar cada parte e gerar os diagramas.
+          </p>
+        </div>
+
+        <div class="slide-footer">
+          <span>Momento na Engenharia de Sistemas</span>
+          <span>3 / 24</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: TEORIA C4 MODEL (NÍVEIS) -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="slide-kicker">Fundamento Teórico</div>
+          <h2 class="slide-title">Os níveis do C4 Model (analogia do mapa)</h2>
+        </div>
+
+        <div class="slide-body">
+          <table class="acad-table">
+            <thead>
+              <tr><th>Nível</th><th>Analogia do mapa</th><th>Foco</th><th>Na plataforma</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-name">1. Contexto</td>
+                <td>Mapa geral</td>
+                <td>Sistema como caixa única, usuários e sistemas externos.</td>
+                <td>Etapa 3 (<span class="mono">Contexto</span>)</td>
+              </tr>
+              <tr>
+                <td class="col-name">2. Contêineres</td>
+                <td>Bairros</td>
+                <td>Aplicações executáveis (web, mobile, API) e bancos.</td>
+                <td>Etapa 4 (<span class="mono">Contêineres</span>)</td>
+              </tr>
+              <tr>
+                <td class="col-name">3. Componentes</td>
+                <td>Quarteirões</td>
+                <td>Módulos internos de uma aplicação ou API.</td>
+                <td>Etapa 5 (<span class="mono">Componentes</span>)</td>
+              </tr>
+              <tr>
+                <td class="col-name">4. Código</td>
+                <td>Ruas</td>
+                <td>Classes e interfaces UML.</td>
+                <td><em>Só teoria (sem formulário)</em></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p class="note-rule">
+            A plataforma implementa os <strong>Níveis 1, 2 e 3</strong>. O Nível 4 é tratado apenas na teoria.
+          </p>
+        </div>
+
+        <div class="slide-footer">
+          <span>Fundamento teórico</span>
+          <span>4 / 24</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: PROJETO GUIA -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="slide-kicker">Exemplo Contínuo</div>
+          <h2 class="slide-title">Projeto guia: Cantina Ágil</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="col-2">
+            <div class="stack">
+              <div class="section-label">Aplicação</div>
+              <ul class="plain-list">
+                <li><strong>Estrutura:</strong> cada campo da plataforma preenchido sobre o mesmo projeto.</li>
+                <li><strong>Consistência:</strong> elementos definidos no Nível 1 são reutilizados nos níveis seguintes.</li>
+                <li><strong>Saída:</strong> diagramas gerados em tela e relatório consolidado em PDF.</li>
+              </ul>
+            </div>
+
+            <div class="stack">
+              <div class="section-label">Sistema fictício: Cantina Ágil</div>
+              <ul class="plain-list">
+                <li><strong>Objetivo:</strong> pedidos antecipados na cantina do campus.</li>
+                <li><strong>Usuários:</strong> Cliente (Aluno / Servidor) e Atendente.</li>
+                <li><strong>Aplicações:</strong> App mobile (React Native), Painel web (React) e API (Node.js).</li>
+                <li><strong>Dados:</strong> PostgreSQL.</li>
+                <li><strong>Integração externa:</strong> Gateway Pix.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Projeto guia: Cantina Ágil</span>
+          <span>5 / 24</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: TELA INICIAL -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="slide-kicker">Acesso</div>
+          <h2 class="slide-title">Tela inicial — Projetos da turma</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="col-2-shot-left">
+            <div class="shot-box">
+              <img src="assets/img/prints/01_lista_projetos.png" alt="Tela Projetos da turma">
+              <div class="shot-cap">Listagem inicial da turma.</div>
+            </div>
+
+            <div class="stack">
+              <ul class="plain-list">
+                <li><strong>Cabeçalho:</strong> <span class="mono">Guia C4</span> e <span class="mono">Projeto exemplo</span> (modelo isolado).</li>
+                <li><strong>Busca:</strong> <span class="mono">Buscar por equipe, projeto ou integrante...</span></li>
+                <li><strong>Tabela:</strong> <span class="mono">Código | Projeto | Equipe | Product Owner</span>.</li>
+                <li><strong>Abrir projeto:</strong> clique no nome do projeto.</li>
+                <li><strong>Salvamento:</strong> automático no navegador (<span class="mono">LocalStorage</span>).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Tela inicial</span>
+          <span>6 / 24</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: ETAPAS E VALIDAÇÃO -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="slide-kicker">Visão Geral</div>
+          <h2 class="slide-title">As 7 etapas e obrigatoriedade</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="tabs-preview">
+            <span class="is-cur">Identificação</span>
+            <span>Decisões arquiteturais</span>
+            <span>Contexto</span>
+            <span>Contêineres</span>
+            <span>Componentes</span>
+            <span>Revisão</span>
+            <span>Exportação</span>
+          </div>
+
+          <ul class="plain-list">
+            <li><strong>Obrigatório (<span class="req-star">*</span>):</strong> bloqueia a conclusão na Etapa 6 (Revisão) se estiver vazio.</li>
+            <li><strong>Recomendado:</strong> gera apenas aviso de clareza na Revisão (não impede o PDF).</li>
+            <li><strong>Opcional:</strong> sem aviso nem erro; preencha quando fizer sentido para o projeto.</li>
+            <li><strong>Rodapé padrão:</strong> botões <span class="mono">Voltar</span> e <span class="mono">Salvar e continuar</span>.</li>
+          </ul>
+        </div>
+
+        <div class="slide-footer">
+          <span>Navegação e regras</span>
+          <span>7 / 24</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: ETAPA 1 — IDENTIFICAÇÃO -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="slide-kicker">Etapa 1 de 7</div>
+          <h2 class="slide-title">Identificação — campos principais</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="col-2-shot-right">
+            <div class="stack">
+              <ul class="plain-list">
+                <li><strong>Finalidade:</strong> apresentar o sistema no PDF e preencher o bloco central do Nível 1.</li>
+                <li><strong><span class="mono">Descrição do sistema (aparece no Diagrama de Contexto) <span class="req-star">*</span></span>:</strong> o que o software faz em 1 a 2 frases.</li>
+                <li><strong><span class="mono">Problema que resolve e objetivo principal</span>:</strong> <em>(recomendado)</em> problema tratado e objetivo do sistema.</li>
+                <li><strong><span class="mono">Público-alvo (quem vai usar o sistema)</span>:</strong> <em>(opcional)</em> perfis atendidos.</li>
+                <li><strong>Onde achar no projeto:</strong> README ou proposta inicial da equipe.</li>
+              </ul>
+            </div>
+
+            <div class="shot-box">
+              <img src="assets/img/prints/02_etapa1_identificacao.png" alt="Etapa 1 Identificação">
+              <div class="shot-cap">Etapa 1 no Cantina Ágil.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Etapa 1 — Identificação</span>
+          <span>8 / 24</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: ETAPA 1 — DADOS RECOLHIDOS E EXEMPLOS -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="slide-kicker">Etapa 1 de 7</div>
+          <h2 class="slide-title">Dados acadêmicos e exemplos</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="col-2-shot-left">
+            <div class="shot-box">
+              <img src="assets/img/prints/02b_etapa1_dados_academicos.png" alt="Dados acadêmicos, equipe e links">
+              <div class="shot-cap">Seção recolhida “Dados acadêmicos, equipe e links”.</div>
+            </div>
+
+            <div class="stack">
+              <div class="section-label">Campos já carregados (seção recolhida)</div>
+              <ul class="plain-list">
+                <li><span class="mono">Disciplina, turma e semestre</span> e <span class="mono">Professor(a)</span>.</li>
+                <li><span class="mono">Equipe</span>, <span class="mono">Nome do sistema / projeto <span class="req-star">*</span></span> e <span class="mono">Integrantes da equipe <span class="req-star">*</span></span>.</li>
+                <li><span class="mono">Link do repositório ou quadro (opcional)</span> e <span class="mono">Versão do documento</span>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="cmp-col is-good">
+              <div class="cmp-head">Correto · Descrição do sistema</div>
+              <div class="cmp-text">“Plataforma web e mobile para consultar cardápio, fazer pedidos antecipados e acompanhar preparo.”</div>
+            </div>
+            <div class="cmp-col is-bad">
+              <div class="cmp-head">Inadequado</div>
+              <div class="cmp-text">“Sistema em Node e React com PostgreSQL para fazer CRUD.”</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Etapa 1 — Exemplos</span>
+          <span>9 / 24</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: ETAPA 2 — DECISÕES ARQUITETURAIS -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="slide-kicker">Etapa 2 de 7</div>
+          <h2 class="slide-title">Decisões arquiteturais — campos principais</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="col-2-shot-right">
+            <div class="stack">
+              <ul class="plain-list">
+                <li><strong><span class="mono">Arquitetura adotada <span class="req-star">*</span></span>:</strong> escolha 1+ estilos (monolítica, em camadas, cliente-servidor, microsserviços, eventos, hexagonal, clean, serverless ou outra).</li>
+                <li><strong><span class="mono">Outra arquitetura</span>:</strong> <em>(opcional)</em> texto livre.</li>
+                <li><strong><span class="mono">Tecnologias principais</span>:</strong> <em>(recomendado)</em> tags do front-end, back-end e banco.</li>
+                <li><strong><span class="mono">Justificativa da escolha <span class="req-star">*</span></span>:</strong> por que o estilo escolhido atende ao projeto.</li>
+              </ul>
+            </div>
+
+            <div class="shot-box">
+              <img src="assets/img/prints/03_etapa2_arquitetura.png" alt="Etapa 2 Decisões arquiteturais">
+              <div class="shot-cap">Etapa 2 no Cantina Ágil.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Etapa 2 — Decisões arquiteturais</span>
+          <span>10 / 24</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: ETAPA 2 — OPCIONAIS E ADR -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="slide-kicker">Etapa 2 de 7</div>
+          <h2 class="slide-title">Seções opcionais e ADR</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="col-2-shot-left">
+            <div class="shot-box">
+              <img src="assets/img/prints/03b_etapa2_adr.png" alt="Seções opcionais e ADR">
+              <div class="shot-cap">Seções recolhidas na Etapa 2.</div>
+            </div>
+
+            <div class="stack">
+              <ul class="plain-list">
+                <li><strong>Padrões e RNF (opcional):</strong> <span class="mono">Padrões complementares</span>, <span class="mono">Alternativas descartadas e limitações da escolha</span> e <span class="mono">Requisitos não funcionais e restrições</span>.</li>
+                <li><strong>ADR (opcional):</strong> registra decisões pontuais em 3 campos: <span class="mono">Assunto da decisão <span class="req-star">*</span></span>, <span class="mono">O que a equipe decidiu <span class="req-star">*</span></span> e <span class="mono">Motivo da escolha</span>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="cmp-col is-good">
+              <div class="cmp-head">Justificativa correta</div>
+              <div class="cmp-text">“Cliente-servidor em camadas permite atender app mobile e painel web pela mesma API Node.js.”</div>
+            </div>
+            <div class="cmp-col is-bad">
+              <div class="cmp-head">Inadequado</div>
+              <div class="cmp-text">“Escolhemos porque é a tecnologia mais usada.”</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Etapa 2 — ADR e exemplos</span>
+          <span>11 / 24</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: QUESTÃO #1 -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="slide-kicker">Revisão · Etapas 1 e 2</div>
+          <h2 class="slide-title">Questão rápida</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="quiz-block">
+            <div class="quiz-q">
+              Onde registrar a decisão pontual de usar um Gateway Pix externo em vez de armazenar dados de cartão no sistema?
+            </div>
+            <div class="quiz-opts">
+              <button type="button" class="quiz-opt" data-correct="false" data-feedback="Incorreto. Público-alvo descreve usuários finais.">
+                A) No campo “Público-alvo” (Etapa 1).
+              </button>
+              <button type="button" class="quiz-opt" data-correct="true" data-feedback="Correto. Na seção opcional ADR da Etapa 2 (Assunto, Decisão e Motivo).">
+                B) Em “Registro de decisões técnicas — ADR (opcional)” (Etapa 2).
+              </button>
+              <button type="button" class="quiz-opt" data-correct="false" data-feedback="Incorreto. Contexto modela elementos e setas, não justificativas.">
+                C) Em “Pessoas” (Etapa 3).
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+            <div class="quiz-print-answer">Gabarito: B — Seção opcional ADR (Etapa 2).</div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Revisão — Etapas 1 e 2</span>
+          <span>12 / 24</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: ETAPA 3 — CONTEXTO (CAMPOS) -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="slide-kicker">Etapa 3 de 7 · Nível 1</div>
+          <h2 class="slide-title">Contexto — campos da plataforma</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="col-2-shot-right">
+            <div class="stack">
+              <ul class="plain-list">
+                <li><strong>Sistema principal:</strong> entra automaticamente com os dados da Etapa 1.</li>
+                <li><strong>Pessoas <span class="req-star">*</span>:</strong> <span class="mono">Nome (tipo de usuário) <span class="req-star">*</span></span> e <span class="mono">O que essa pessoa faz no sistema?</span> (mín. 1).</li>
+                <li><strong>Sistemas externos (opcional):</strong> <span class="mono">Nome do sistema externo <span class="req-star">*</span></span> e <span class="mono">Para que o sistema usa essa integração?</span></li>
+                <li><strong>Relacionamentos <span class="req-star">*</span>:</strong> <span class="mono">Origem <span class="req-star">*</span></span>, <span class="mono">Destino <span class="req-star">*</span></span> e <span class="mono">O que acontece nessa seta? <span class="req-star">*</span></span></li>
+              </ul>
+            </div>
+
+            <div class="shot-box">
+              <img src="assets/img/prints/04_etapa3_contexto_form.png" alt="Etapa 3 Pessoas">
+              <div class="shot-cap">Cadastro de Pessoas na Etapa 3.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Etapa 3 — Contexto</span>
+          <span>13 / 24</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: ETAPA 3 — COMO IDENTIFICAR E EXEMPLOS -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="slide-kicker">Etapa 3 de 7 · Nível 1</div>
+          <h2 class="slide-title">Contexto — como identificar e exemplos</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="col-2-shot-left">
+            <div class="shot-box">
+              <img src="assets/img/prints/04b_etapa3_relacionamentos.png" alt="Relacionamentos do Contexto">
+              <div class="shot-cap">Relacionamentos cadastrados no Contexto.</div>
+            </div>
+
+            <div class="stack">
+              <ul class="plain-list">
+                <li><strong>Pessoas:</strong> perfis de usuário (ex.: Cliente, Atendente), nunca nomes da equipe.</li>
+                <li><strong>Sistemas externos:</strong> serviços de terceiros (Pix, e-mail SMTP, Google Login).</li>
+                <li><strong>Regra:</strong> o banco de dados do projeto <strong>não</strong> entra aqui; ele pertence à Etapa 4.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="compare-grid">
+            <div class="cmp-col is-good">
+              <div class="cmp-head">Correto</div>
+              <div class="cmp-text">Cliente → Cantina Ágil: “Faz pedidos e acompanha preparo”</div>
+            </div>
+            <div class="cmp-col is-bad">
+              <div class="cmp-head">Inadequado</div>
+              <div class="cmp-text">Colocar PostgreSQL em Sistemas externos ou escrever só “Usa”.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Etapa 3 — Exemplos</span>
+          <span>14 / 24</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 13: ETAPA 3 — DIAGRAMA GERADO -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="slide-kicker">Etapa 3 de 7 · Resultado</div>
+          <h2 class="slide-title">Diagrama de Contexto gerado</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="col-2-shot-left">
+            <div class="shot-box">
+              <img src="assets/img/prints/05_etapa3_contexto_diagrama.png" alt="Diagrama de Contexto gerado">
+              <div class="shot-cap">Gerado automaticamente abaixo do formulário.</div>
+            </div>
+
+            <div class="stack">
+              <ul class="plain-list">
+                <li><strong>Silhuetas azul-escuras:</strong> Pessoas (<span class="mono">PES</span>).</li>
+                <li><strong>Caixa azul central:</strong> Sistema Principal vindo da Etapa 1.</li>
+                <li><strong>Caixa cinza:</strong> Sistema Externo (<span class="mono">SIS</span>).</li>
+                <li><strong>Setas tracejadas:</strong> ações entre os elementos.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Etapa 3 — Diagrama</span>
+          <span>15 / 24</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 14: ETAPA 4 — CONTÊINERES (CAMPOS) -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="slide-kicker">Etapa 4 de 7 · Nível 2</div>
+          <h2 class="slide-title">Contêineres — campos da plataforma</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="col-2-shot-right">
+            <div class="stack">
+              <p class="note-rule">
+                <strong>Contêiner ≠ Docker:</strong> representa cada aplicação executável (Web, Mobile, API) e banco de dados.
+              </p>
+
+              <ul class="plain-list">
+                <li><strong>Contêiner <span class="req-star">*</span>:</strong> <span class="mono">Nome <span class="req-star">*</span></span>, <span class="mono">Tipo <span class="req-star">*</span></span>, <span class="mono">Tecnologia</span> e <span class="mono">O que faz (responsabilidade) <span class="req-star">*</span></span>.</li>
+                <li><strong>Relacionamentos <span class="req-star">*</span>:</strong> <span class="mono">Origem <span class="req-star">*</span></span>, <span class="mono">Destino <span class="req-star">*</span></span>, <span class="mono">O que acontece nessa seta? <span class="req-star">*</span></span> e <span class="mono">Tecnologia / Protocolo</span> (ex.: HTTPS / JSON, SQL / TCP).</li>
+              </ul>
+            </div>
+
+            <div class="shot-box">
+              <img src="assets/img/prints/06_etapa4_conteineres_form.png" alt="Contêineres cadastrados">
+              <div class="shot-cap">Tabela de Contêineres no Cantina Ágil.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Etapa 4 — Contêineres</span>
+          <span>16 / 24</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 15: ETAPA 4 — FORMATOS POR TIPO -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="slide-kicker">Etapa 4 de 7 · Notação</div>
+          <h2 class="slide-title">Formatos automáticos pelo campo “Tipo *”</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="notation-grid">
+            <div class="notation-item">
+              <svg viewBox="0 0 96 60">
+                <rect x="2" y="2" width="92" height="56" rx="4" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+                <rect x="3" y="3" width="90" height="12" fill="#2F74BA"/>
+                <circle cx="10" cy="9" r="2" fill="#FFF" fill-opacity="0.8"/>
+                <circle cx="16" cy="9" r="2" fill="#FFF" fill-opacity="0.8"/>
+                <circle cx="22" cy="9" r="2" fill="#FFF" fill-opacity="0.8"/>
+              </svg>
+              <div class="notation-name">Aplicação web</div>
+              <div class="notation-desc">Front-end no navegador.</div>
+            </div>
+
+            <div class="notation-item">
+              <svg viewBox="0 0 96 60">
+                <rect x="4" y="4" width="88" height="52" rx="9" fill="#234F7D" stroke="#18395B" stroke-width="2"/>
+                <rect x="14" y="8" width="66" height="44" rx="3" fill="#438DD5" stroke="#2E6295" stroke-width="1"/>
+                <circle cx="84" cy="30" r="3" fill="none" stroke="#BFDBFE" stroke-width="1.3"/>
+              </svg>
+              <div class="notation-name">Aplicação mobile</div>
+              <div class="notation-desc">App Android / iOS.</div>
+            </div>
+
+            <div class="notation-item">
+              <svg viewBox="0 0 96 60">
+                <rect x="4" y="4" width="88" height="52" rx="4" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+              </svg>
+              <div class="notation-name">API / Back-end</div>
+              <div class="notation-desc">Servidor e regras de negócio.</div>
+            </div>
+
+            <div class="notation-item">
+              <svg viewBox="0 0 96 60">
+                <path d="M 8 14 A 40 9 0 0 1 88 14 L 88 47 A 40 9 0 0 1 8 47 Z" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+                <ellipse cx="48" cy="14" rx="40" ry="9" fill="#5AA2E6" stroke="#2E6295" stroke-width="1.6"/>
+              </svg>
+              <div class="notation-name">Banco de dados</div>
+              <div class="notation-desc">SGBD relacional ou NoSQL.</div>
+            </div>
+
+            <div class="notation-item">
+              <svg viewBox="0 0 96 60">
+                <path d="M 6 14 L 6 8 L 36 8 L 42 14 L 90 14 L 90 54 L 6 54 Z" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+              </svg>
+              <div class="notation-name">Armazenamento de arquivos</div>
+              <div class="notation-desc">Buckets e mídias (S3).</div>
+            </div>
+
+            <div class="notation-item">
+              <svg viewBox="0 0 96 60">
+                <polygon points="14,4 82,4 92,14 92,46 82,56 14,56 4,46 4,14" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+              </svg>
+              <div class="notation-name">Serviço / Worker</div>
+              <div class="notation-desc">Filas e rotinas em background.</div>
+            </div>
+
+            <div class="notation-item">
+              <svg viewBox="0 0 96 60">
+                <rect x="4" y="4" width="88" height="52" rx="3" fill="#438DD5" stroke="#2E6295" stroke-width="2"/>
+                <rect x="5" y="5" width="86" height="11" fill="#2F74BA"/>
+              </svg>
+              <div class="notation-name">Aplicação desktop</div>
+              <div class="notation-desc">Software instalado local.</div>
+            </div>
+
+            <div class="notation-item">
+              <svg viewBox="0 0 96 60">
+                <rect x="8" y="28" width="36" height="24" rx="10" fill="#08427B"/>
+                <circle cx="26" cy="17" r="10" fill="#08427B"/>
+                <rect x="52" y="13" width="36" height="34" rx="4" fill="#8E98A2"/>
+              </svg>
+              <div class="notation-name">Pessoas e Externos</div>
+              <div class="notation-desc">Reaproveitados da Etapa 3.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Etapa 4 — Semântica visual</span>
+          <span>17 / 24</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 16: ETAPA 4 — DIAGRAMA GERADO -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="slide-kicker">Etapa 4 de 7 · Resultado</div>
+          <h2 class="slide-title">Diagrama de Contêineres gerado</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="col-2-shot-left">
+            <div class="shot-box">
+              <img src="assets/img/prints/07_etapa4_conteineres_diagrama.png" alt="Diagrama de Contêineres gerado">
+              <div class="shot-cap">Fronteira pontilhada do sistema no Nível 2.</div>
+            </div>
+
+            <div class="stack">
+              <div class="section-label">Como identificar no repositório</div>
+              <ul class="plain-list">
+                <li>Pasta <span class="mono">/mobile</span> → Aplicação mobile.</li>
+                <li>Pasta <span class="mono">/web</span> → Aplicação web.</li>
+                <li>Pasta <span class="mono">/api</span> → API / Back-end.</li>
+                <li>SGBD → Banco de dados.</li>
+              </ul>
+
+              <div class="compare-grid" style="grid-template-columns:1fr;gap:12px;">
+                <div class="cmp-col is-good">
+                  <div class="cmp-head">Correto</div>
+                  <div class="cmp-text">App Mobile → API [HTTPS / JSON] → Banco [SQL / TCP]</div>
+                </div>
+                <div class="cmp-col is-bad">
+                  <div class="cmp-head">Inadequado</div>
+                  <div class="cmp-text">Criar um contêiner por tela ou ligar o App direto no Banco.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Etapa 4 — Diagrama</span>
+          <span>18 / 24</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 17: QUESTÃO #2 -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="slide-kicker">Revisão · Nível 1 vs Nível 2</div>
+          <h2 class="slide-title">Questão rápida</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="quiz-block">
+            <div class="quiz-q">
+              No Cantina Ágil, onde entram a API Node.js e o banco PostgreSQL?
+            </div>
+            <div class="quiz-opts">
+              <button type="button" class="quiz-opt" data-correct="false" data-feedback="Incorreto. Ambos pertencem ao sistema da equipe.">
+                A) Na Etapa 3 (Contexto), como Sistemas externos.
+              </button>
+              <button type="button" class="quiz-opt" data-correct="true" data-feedback="Correto. Ambos são Contêineres da Etapa 4 conectados via SQL / TCP.">
+                B) Na Etapa 4 (Contêineres), como “API / Back-end” e “Banco de dados”.
+              </button>
+              <button type="button" class="quiz-opt" data-correct="false" data-feedback="Incorreto. O PostgreSQL é um contêiner de armazenamento separado.">
+                C) Apenas na Etapa 5 (Componentes).
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+            <div class="quiz-print-answer">Gabarito: B — Contêineres na Etapa 4 ligados via SQL / TCP.</div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Revisão — Nível 1 vs Nível 2</span>
+          <span>19 / 24</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 18: ETAPA 5 — COMPONENTES (CAMPOS) -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="slide-kicker">Etapa 5 de 7 · Nível 3</div>
+          <h2 class="slide-title">Componentes — campos da plataforma</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="col-2-shot-right">
+            <div class="stack">
+              <ul class="plain-list">
+                <li><strong><span class="mono">Contêiner selecionado para detalhamento</span>:</strong> escolha uma aplicação ou API da Etapa 4 (não é necessário para bancos).</li>
+                <li><strong><span class="mono">Nome do componente (módulo interno) <span class="req-star">*</span></span>:</strong> módulo coeso do código (mín. 1 no projeto).</li>
+                <li><strong><span class="mono">Tipo / tecnologia (opcional)</span>:</strong> ex.: Controller, Service, Repository.</li>
+                <li><strong><span class="mono">O que faz (responsabilidade) <span class="req-star">*</span></span>:</strong> função do módulo.</li>
+                <li><strong>Dependências e relacionamentos:</strong> setas internas e saídas para banco/externos.</li>
+              </ul>
+            </div>
+
+            <div class="shot-box">
+              <img src="assets/img/prints/08_etapa5_componentes_form.png" alt="Componentes da API de Pedidos">
+              <div class="shot-cap">Componentes da API de Pedidos (CMP001–CMP003).</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Etapa 5 — Componentes</span>
+          <span>20 / 24</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 19: ETAPA 5 — DIAGRAMA GERADO -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="slide-kicker">Etapa 5 de 7 · Resultado</div>
+          <h2 class="slide-title">Diagrama de Componentes gerado</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="col-2-shot-left">
+            <div class="shot-box">
+              <img src="assets/img/prints/09_etapa5_componentes_diagrama.png" alt="Diagrama de Componentes gerado">
+              <div class="shot-cap">Diagrama de Componentes de CNT003 — API de Pedidos.</div>
+            </div>
+
+            <div class="stack">
+              <ul class="plain-list">
+                <li><strong>Onde achar no código:</strong> pastas <span class="mono">controllers/</span>, <span class="mono">services/</span>, <span class="mono">repositories/</span> ou módulos de autenticação/pagamento.</li>
+              </ul>
+
+              <div class="compare-grid" style="grid-template-columns:1fr;gap:12px;">
+                <div class="cmp-col is-good">
+                  <div class="cmp-head">Correto</div>
+                  <div class="cmp-text">CMP002 · Serviço de Pagamento Pix (Service · Node.js)</div>
+                </div>
+                <div class="cmp-col is-bad">
+                  <div class="cmp-head">Inadequado</div>
+                  <div class="cmp-text">Listar funções isoladas ou colunas de tabela (Nível 4 teórico).</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Etapa 5 — Diagrama</span>
+          <span>21 / 24</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 20: CONTROLES E REVISÃO -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="slide-kicker">Etapa 6 de 7</div>
+          <h2 class="slide-title">Controles do diagrama e Revisão</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="col-2-shot-right">
+            <div class="stack">
+              <div class="section-label">Barra do diagrama (Etapas 3, 4 e 5)</div>
+              <ul class="plain-list">
+                <li><span class="mono">Vertical</span> / <span class="mono">Horizontal</span>, <span class="mono">-</span>, <span class="mono">+</span>, <span class="mono">Ajustar</span> e <span class="mono">Tela cheia</span>.</li>
+                <li>Exportação individual em <span class="mono">PNG</span>, <span class="mono">SVG</span> ou <span class="mono">PDF</span>.</li>
+              </ul>
+
+              <div class="section-label">Etapa 6 — Revisão</div>
+              <ul class="plain-list">
+                <li><strong>Pendências obrigatórias:</strong> erros com botão <span class="mono">Corrigir</span>.</li>
+                <li><strong>Avisos e sugestões de clareza:</strong> dicas opcionais com botão <span class="mono">Revisar</span>.</li>
+              </ul>
+            </div>
+
+            <div class="shot-box">
+              <img src="assets/img/prints/10_etapa6_revisao.png" alt="Etapa 6 Revisão">
+              <div class="shot-cap">Etapa 6 sem erros impeditivos.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Controles e Revisão</span>
+          <span>22 / 24</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 21: ETAPA 7 EXPORTAÇÃO -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="slide-kicker">Etapa 7 de 7</div>
+          <h2 class="slide-title">Exportação e backup JSON</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="col-2-shot-left">
+            <div class="shot-box">
+              <img src="assets/img/prints/11_etapa7_exportacao.png" alt="Etapa 7 Exportação">
+              <div class="shot-cap">Exportação do documento em PDF e backup JSON.</div>
+            </div>
+
+            <div class="stack">
+              <ul class="plain-list">
+                <li><strong><span class="mono">Baixar documento de arquitetura em PDF</span>:</strong> gera o relatório completo com capa, textos, diagramas e tabelas.</li>
+                <li><strong><span class="mono">Exportar JSON</span>:</strong> salva cópia de segurança para outro computador ou colega.</li>
+                <li><strong><span class="mono">Importar JSON</span>:</strong> carrega um modelo salvo anteriormente.</li>
+                <li><strong><span class="mono">Limpar dados desta equipe</span>:</strong> reinicia apenas a equipe atual.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>Etapa 7 — Exportação</span>
+          <span>23 / 24</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 22: CONFERÊNCIA FINAL -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="slide-kicker">Encerramento</div>
+          <h2 class="slide-title">Conferência final</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="col-2">
+            <div class="quiz-block">
+              <div class="section-label">Questão rápida</div>
+              <div class="quiz-q">
+                Se <span class="mono">Gateway Pix</span> foi cadastrado no Nível 1, como conectá-lo no Nível 2?
+              </div>
+              <div class="quiz-opts">
+                <button type="button" class="quiz-opt" data-correct="true" data-feedback="Correto. Os elementos da Etapa 3 já aparecem na lista de Destino da Etapa 4.">
+                  A) Selecionar SIS001 na lista de Destino da Etapa 4.
+                </button>
+                <button type="button" class="quiz-opt" data-correct="false" data-feedback="Incorreto. Cadastrar novamente duplicaria o sistema externo.">
+                  B) Criar um novo Contêiner chamado Gateway Pix.
+                </button>
+              </div>
+              <div class="quiz-feedback"></div>
+              <div class="quiz-print-answer">Gabarito: A — Reutilizar SIS001 na Etapa 4.</div>
+            </div>
+
+            <div class="stack">
+              <div class="section-label">Checklist de entrega</div>
+              <ul class="plain-list">
+                <li><strong>Etapas 1 e 2:</strong> descrição, arquitetura e justificativa.</li>
+                <li><strong>Etapa 3:</strong> usuários e sistemas externos conectados.</li>
+                <li><strong>Etapa 4:</strong> tipos corretos e setas com protocolo.</li>
+                <li><strong>Etapa 5:</strong> módulos internos da aplicação principal.</li>
+                <li><strong>Etapas 6 e 7:</strong> zero pendências, PDF baixado e JSON salvo.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>C4 Model Builder — UEPB</span>
+          <span>24 / 24</span>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="assets/js/slides.js?v=20261201-4"></script>
+</body>
+</html>
